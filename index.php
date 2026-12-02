@@ -107,6 +107,13 @@ $categoriasDisponibles = Categoria::listado_menu();
                             </a>
                         </li>
 
+                        <li class="nav-item">
+                            <a class="nav-link <?= $seccionActual === 'carrito' ? 'active' : '' ?>"
+                                href="index.php?sec=carrito" <?= $seccionActual === 'carrito' ? 'aria-current="page"' : '' ?>>
+                                🛒
+                            </a>
+                        </li>
+
                         <?php if ($userData) { ?>
                             <li class="nav-item">
                                 <a class="nav-link usuario-navbar" href="index.php?sec=panel_usuario">
