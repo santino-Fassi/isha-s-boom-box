@@ -6,6 +6,9 @@ $nombreCompleto = ($userData['nombre_completo'] ?? 'No disponible');
 $nombreUsuario = ($userData['username'] ?? 'No disponible');
 $email = ($userData['email'] ?? 'No disponible');
 $rol = ($userData['rol'] ?? 'No disponible');
+
+$compras = Compra::compras_x_idUsuario($idUsuario);
+
 ?>
 
 <section class="panel-usuario-jinx py-5">
@@ -28,6 +31,10 @@ $rol = ($userData['rol'] ?? 'No disponible');
             </p>
 
         </header>
+
+        <div>
+            <?= Alerta::get_alertas() ?>
+        </div>
 
         <?php if (!empty($userData)) { ?>
 
@@ -122,6 +129,31 @@ $rol = ($userData['rol'] ?? 'No disponible');
                             <p><?= $email ?></p>
                         </div>
 
+                    </div>
+
+                    <div class="col-12">
+                        <h3 class="text-center mb-5">Historial de Compras</h3>
+
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Fecha</th>
+                                    <th scope="col">Detalle</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php foreach ($compras as $compra) { ?>
+                                    <tr>
+                                        <td class="align-middle">
+                                            <p class="h5"><?= $compra["fecha"] ?></p>
+                                        </td>
+                                        <td class="align-middle">
+                                            <p><?= $compra["detalle"] ?></p>
+                                        </td>
+                                    </tr>
+                                <?php } ?>
+                            </tbody>
+                        </table>
                     </div>
 
                     <div class="expediente-pie">
