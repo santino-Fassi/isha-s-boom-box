@@ -66,16 +66,27 @@ $datosCategoria = Categoria::get_x_id($idCategoria);
                                 </ul>
 
                                 <div class="artefacto-footer">
-                                    <div class="artefacto-precio">
-                                        <span>PRECIO DEL ARTEFACTO</span>
-                                        <p class="h1"><?= $artefacto->get_precio_formateado() ?></p>
-                                    </div>
-
-                                    <a href="index.php?sec=artefacto&id=<?= $artefacto->getId() ?>" class="btn btn-artefacto">
-                                        EXAMINAR ARTEFACTO
-                                        <span>→</span>
-                                    </a>
+                                <div class="artefacto-precio">
+                                    <span>PRECIO DEL ARTEFACTO</span>
+                                    <p class="h1"><?= $artefacto->get_precio_formateado() ?></p>
                                 </div>
+
+                                <a href="index.php?sec=artefacto&id=<?= $artefacto->getId() ?>"
+                                    class="btn btn-artefacto">
+                                    EXAMINAR ARTEFACTO
+                                    <span>→</span>
+                                </a>
+
+                                <form action="admin/actions/add_item_acc.php" method="POST">
+                                    <input type="hidden" name="id" value="<?= $artefacto->getId() ?>">
+                                    <input type="hidden" name="cantidad" value="1">
+
+                                    <button type="submit" class="btn btn-agregar-botin w-100">
+                                        <i class="bi bi-bag-plus-fill"></i>
+                                        AÑADIR AL BOTÍN
+                                    </button>
+                                </form>
+                            </div>
 
                             </article>
                         </div>
