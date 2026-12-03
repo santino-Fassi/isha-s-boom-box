@@ -82,7 +82,7 @@ $artefactos = Carrito::get_carrito();
                                 <div class="carrito-item-eliminar">
                                     <a
                                         href="admin/actions/remove_item_acc.php?id=<?= $id ?>"
-                                        onclick="return confirm('¿Estás seguro de eliminar este artefacto?')"
+                                        onclick="consulta(event, 'Atención', '¿Estás seguro de eliminar este artefacto?')"
                                         title="Eliminar artefacto"
                                         aria-label="Eliminar <?= $artefacto["nombre"] ?>">
                                         <span class="bi bi-trash3-fill fst-italic"></span>
@@ -100,9 +100,9 @@ $artefactos = Carrito::get_carrito();
                         <div class="carrito-total">
                             <span>VALOR TOTAL DEL BOTÍN</span>
 
-                            <strong>
+                            <span class="fw-bold">
                                 $<?= number_format(Carrito::precio_total(), 2, ",", ".") ?>
-                            </strong>
+                            </span>
                         </div>
 
                         <div class="carrito-acciones">
@@ -122,7 +122,7 @@ $artefactos = Carrito::get_carrito();
                             <a
                                 href="admin/actions/clear_carrito_acc.php"
                                 class="btn-carrito btn-vaciar"
-                                onclick="return confirm('¿Querés vaciar todo el botín?')">
+                                onclick="consulta(event, 'Atención', '¿Querés vaciar todo el botín?')">
                                 <span class="bi bi-trash3 fst-italic"></span>
                                 VACIAR
                             </a>
@@ -163,3 +163,5 @@ $artefactos = Carrito::get_carrito();
 
     </div>
 </section>
+
+<script src="js/modales.js" defer></script>

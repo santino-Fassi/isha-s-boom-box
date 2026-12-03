@@ -111,7 +111,7 @@ $categoriasDisponibles = Categoria::listado_menu();
                         <li class="nav-item">
                             <a class="nav-link <?= $seccionActual === 'carrito' ? 'active' : '' ?>"
                                 href="index.php?sec=carrito" <?= $seccionActual === 'carrito' ? 'aria-current="page"' : '' ?>>
-                                🛒
+                                💰 Botín
                             </a>
                         </li>
 
