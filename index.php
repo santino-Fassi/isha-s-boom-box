@@ -2,6 +2,7 @@
 require_once 'functions/autoload.php';
 
 $vista = Vista::validar_vista($_GET['sec'] ?? 'home');
+Autenticacion::verify($vista->getRestringida());
 $seccionActual = $vista->getNombre();
 $categoriaActual = $_GET['id'] ?? '';
 

@@ -72,7 +72,8 @@ class Autenticacion
                 return true;
             }
         } else {
-            header('Location: ../index.php?sec=login');
+            Alerta::add_alerta("danger", "LogIn Necesario", "Es necesario loguearse para acceder.");
+            header('Location: index.php?sec=login');
             return false;
         }
     }
