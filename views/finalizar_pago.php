@@ -45,12 +45,12 @@ $artefactos = Carrito::get_carrito();
                                     <p>
                                         <?= $artefacto["cantidad"] ?> unidad(es)
                                         <span>·</span>
-                                        $<?= number_format($artefacto["precio_base"], 2, ",", ".") ?> c/u
+                                        $<?= number_format($artefacto["estado"]["precio_final"], 2, ",", ".") ?> c/u
                                     </p>
                                 </div>
 
                                 <p class="finalizar-item-subtotal">
-                                    $<?= number_format($artefacto["cantidad"] * $artefacto["precio_base"], 2, ",", ".") ?>
+                                    $<?= number_format($artefacto["cantidad"] * $artefacto["estado"]["precio_final"], 2, ",", ".") ?>
                                 </p>
 
                             </article>

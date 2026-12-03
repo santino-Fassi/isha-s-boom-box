@@ -4,22 +4,36 @@ class Carrito
 {
 
 
-    public static function add_artefact(int $artefactoID, int $cantidad)
+    public static function add_artefact(int $artefactoID, int $cantidad, array $estado)
     {
         $artefactData = Artefacto::get_x_id($artefactoID);
 
         if ($artefactData) {
 
             if (isset($_SESSION["carrito"][$artefactoID])) {
-                $_SESSION["carrito"][$artefactoID]["cantidad"] += $cantidad;
+                if (count($estado) == 0) {
+                    $_SESSION["carrito"][$artefactoID]["cantidad"] += $cantidad;
+                }
+                else {
+                    $_SESSION["carrito"][$artefactoID]["estado"] = $estado;
+                }
+                
             } else {
+                if (count($estado) == 0) {
+                    $estado = [
+                        "precio_base" => $artefactData->getPrecio(),
+                        "precio_final" => $artefactData->getPrecio(),
+                        "badge_color" => "info",
+                        "estado" => "neutral"
+                    ];
+                }
                 $_SESSION["carrito"][$artefactoID] = [
                     "nombre" => $artefactData->getNombre(),
                     "imagen" => $artefactData->getImagen(),
                     "creador" => $artefactData->getCreador(),
                     "origen" => $artefactData->getOrigen(),
                     "peligro" => $artefactData->getNivel_peligro(),
-                    "precio_base" => $artefactData->getPrecio(),
+                    "estado" => $estado,
                     "cantidad" => $cantidad
                 ];
             }
@@ -35,7 +49,7 @@ class Carrito
     {
         $total = 0;
         foreach (self::get_carrito() as $item) {
-            $total += $item["precio_base"] * $item["cantidad"];
+            $total += $item["estado"]["precio_final"] * $item["cantidad"];
         }
 
         return $total;

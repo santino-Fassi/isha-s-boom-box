@@ -119,7 +119,7 @@ $categoriasDisponibles = Categoria::listado_menu();
                             <li class="nav-item">
                                 <a class="nav-link usuario-navbar" href="index.php?sec=panel_usuario">
                                     <span class="usuario-navbar-icono">
-                                        <i class="bi bi-fingerprint"></i>
+                                        <span class="bi bi-fingerprint fst-italic"></span>
                                     </span>
 
                                     <span class="usuario-navbar-info">
@@ -127,7 +127,7 @@ $categoriasDisponibles = Categoria::listado_menu();
                                         <span
                                             class="fw-bold"><?= $userData['nombre_completo'] ?? '' ?></span>
                                     </span>
-                                    <i class="bi bi-chevron-right usuario-navbar-flecha"></i>
+                                    <span class="bi bi-chevron-right usuario-navbar-flecha fst-italic"></span>
                                 </a>
                             </li>
                         <?php } ?>

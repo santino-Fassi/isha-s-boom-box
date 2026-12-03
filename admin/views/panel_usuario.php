@@ -56,7 +56,7 @@ $rol = ($userData['rol'] ?? 'No disponible');
                     <div class="identidad-hextech">
 
                         <div class="hextech-icono">
-                            <i class="bi bi-shield-lock-fill"></i>
+                            <span class="bi bi-shield-lock-fill fst-italic"></span>
                         </div>
 
                         <div class="hextech-presentacion">
@@ -68,14 +68,14 @@ $rol = ($userData['rol'] ?? 'No disponible');
                             <h4><?= $nombreUsuario ?></h4>
 
                             <span class="hextech-verificado">
-                                <i class="bi bi-patch-check-fill"></i>
+                                <span class="bi bi-patch-check-fill fst-italic"></span>
                                 CREDENCIAL VERIFICADA
                             </span>
 
                         </div>
 
                         <div class="hextech-sello">
-                            <i class="bi bi-gem"></i>
+                            <span class="bi bi-gem fst-italic"></span>
                             <span>HEXTECH</span>
                             <span class="fw-bold">VALIDADO</span>
                         </div>
@@ -109,7 +109,7 @@ $rol = ($userData['rol'] ?? 'No disponible');
                             </span>
 
                             <p>
-                                <i class="bi bi-shield-check"></i>
+                                <span class="bi bi-shield-check fst-italic"></span>
                                 IDENTIDAD CONFIRMADA. SISTEMA OPERATIVO.
                             </p>
                         </div>
