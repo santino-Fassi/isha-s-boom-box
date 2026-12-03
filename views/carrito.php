@@ -1,100 +1,165 @@
+
 <?php
-
 $artefactos = Carrito::get_carrito();
-
 ?>
 
-<section id="carrito">
-
-
+<section id="carrito" class="carrito-jinx">
     <div class="container py-5">
 
-        <div class="encabezado-jinx text-center mb-5">
+        <header class="encabezado-carrito text-center mb-5">
+            <span class="carrito-subtitulo">ZAUN // INVENTARIO CLANDESTINO</span>
 
-            <h2 class="h1">Tus gustos <span>culposos</span></h2>
+            <h2 class="h1">
+                TU <span>BOTÍN</span>
+            </h2>
 
-            <p><span class="fw-bold">Ya lo agregaste, ¡ahora te lo llevás!</span></p>
-        </div>
+            <p>Lo encontraste, lo elegiste... ahora hacelo tuyo.</p>
+        </header>
 
-        <div class="row align-items-center g-4">
+        <?php if (count($artefactos) > 0) { ?>
 
-            <?php if (count($artefactos) > 0) { ?>
+            <div class="carrito-panel">
+
+                <div class="carrito-panel-encabezado">
+                    <div>
+                        <span>REGISTRO DE MERCANCÍA</span>
+                        <h3>ARTEFACTOS SELECCIONADOS</h3>
+                    </div>
+
+                    <span class="carrito-codigo">JX-09 // <?= count($artefactos) ?> ITEMS</span>
+                </div>
 
                 <form action="admin/actions/update_items_acc.php" method="post">
 
-                    <table class="table">
+                    <div class="carrito-lista">
 
-                        <thead>
-                            <tr>
-                                <th scope="col" class="item_header">Imagen</th>
-                                <th scope="col" class="item_header">Datos del Artefacto</th>
-                                <th scope="col" class="item_header"> Cantidad</th>
-                                <th scope="col" class="item_header">Precio Unitario</th>
-                                <th scope="col" class="item_header"> Subtotal</th>
-                                <th scope="col" class="item_header"></th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <?php foreach ($artefactos as $id => $artefacto) { ?>
+                        <?php foreach ($artefactos as $id => $artefacto) { ?>
 
-                                <tr>
-                                    <td>
-                                        <img src="img/artefactos/<?= $artefacto["imagen"] ?>" class="card-img-top"
-                                            alt="Imagen ilustrativa de <?= $artefacto["nombre"] ?>">
-                                    </td>
-                                    <td class="align-middle">
-                                        <h3 class="h5"><?= $artefacto["nombre"] ?></h3>
-                                    </td>
-                                    <td class="align-middle">
-                                        <label for="cantidad_<?= $id ?>" class="visually-hidden">Cantidad</label>
-                                        <input type="number" class="form-control" value="<?= $artefacto["cantidad"] ?>"
-                                            id="cantidad_<?= $id ?>" name="cantidades[<?= $id ?>]">
-                                    </td>
-                                    <td class="text-end align-middle">
-                                        <p class="h5 py-3">$<?= number_format($artefacto["precio_base"], 2, ",", ".") ?></p>
-                                    </td>
-                                    <td class="text-end align-middle">
-                                        <p class="h5 py-3">
-                                            $<?= number_format($artefacto["precio_base"] * $artefacto["cantidad"], 2, ",", ".") ?>
-                                        </p>
-                                    </td>
-                                    <td class="text-end align-middle">
-                                        <a href="admin/actions/remove_item_acc.php?id=<?= $id ?>"
-                                            class="btn btn-sm btn-danger" onclick="return confirm('Estás seguro de eliminar el artefacto?')">Eliminar</a>
-                                    </td>
-                                </tr>
+                            <article class="carrito-item">
 
-                            <?php } ?>
+                                <div class="carrito-item-imagen">
+                                    <img
+                                        src="img/artefactos/<?= $artefacto["imagen"] ?>"
+                                        alt="Imagen de <?= $artefacto["nombre"] ?>">
+                                </div>
 
-                            <tr>
-                                <td colspan="4" class="text-end">
-                                    <h3 class="h5 py-3">Total:</h3>
-                                </td>
-                                <td class="text-end">
-                                    <p class="h5 py-3">$<?= number_format(Carrito::precio_total(), 2, ",", ".") ?></p>
-                                </td>
-                                <td></td>
-                            </tr>
-                        </tbody>
+                                <div class="carrito-item-info">
+                                    <span class="carrito-item-etiqueta">MERCANCÍA ZAUNITA</span>
 
-                    </table>
+                                    <h3><?= $artefacto["nombre"] ?></h3>
 
-                    <div class="d-flex justify-content-end gap-2">
-                        <input type="submit" value="Actualizar Cantidades" class="btn btn-warning">
-                        <a href="index.php?sec=catalogo_completo" role="button" class="btn btn-info">Seguir Comprando</a>
-                        <a href="admin/actions/clear_carrito_acc.php" role="button" class="btn btn-danger">Vaciar
-                            Carrito</a>
-                        <a href="index.php?sec=finalizar_pago" role="button" class="btn btn-primary">Finalizar Compra</a>
+                                    <span class="carrito-item-precio">
+                                        UNITARIO:
+                                        $<?= number_format($artefacto["precio_base"], 2, ",", ".") ?>
+                                    </span>
+                                </div>
+
+                                <div class="carrito-item-cantidad">
+                                    <label for="cantidad_<?= $id ?>">CANTIDAD</label>
+
+                                    <input
+                                        type="number"
+                                        class="form-control"
+                                        value="<?= $artefacto["cantidad"] ?>"
+                                        min="1"
+                                        id="cantidad_<?= $id ?>"
+                                        name="cantidades[<?= $id ?>]">
+                                </div>
+
+                                <div class="carrito-item-subtotal">
+                                    <span>SUBTOTAL</span>
+
+                                    <strong>
+                                        $<?= number_format(
+                                            $artefacto["precio_base"] * $artefacto["cantidad"],
+                                            2,
+                                            ",",
+                                            "."
+                                        ) ?>
+                                    </strong>
+                                </div>
+
+                                <div class="carrito-item-eliminar">
+                                    <a
+                                        href="admin/actions/remove_item_acc.php?id=<?= $id ?>"
+                                        onclick="return confirm('¿Estás seguro de eliminar este artefacto?')"
+                                        title="Eliminar artefacto"
+                                        aria-label="Eliminar <?= $artefacto["nombre"] ?>">
+                                        <i class="bi bi-trash3-fill"></i>
+                                    </a>
+                                </div>
+
+                            </article>
+
+                        <?php } ?>
+
+                    </div>
+
+                    <div class="carrito-resumen">
+
+                        <div class="carrito-total">
+                            <span>VALOR TOTAL DEL BOTÍN</span>
+
+                            <strong>
+                                $<?= number_format(Carrito::precio_total(), 2, ",", ".") ?>
+                            </strong>
+                        </div>
+
+                        <div class="carrito-acciones">
+
+                            <button type="submit" class="btn-carrito btn-actualizar">
+                                <i class="bi bi-arrow-repeat"></i>
+                                ACTUALIZAR
+                            </button>
+
+                            <a
+                                href="index.php?sec=catalogo_completo"
+                                class="btn-carrito btn-seguir">
+                                <i class="bi bi-plus-circle"></i>
+                                SEGUIR COMPRANDO
+                            </a>
+
+                            <a
+                                href="admin/actions/clear_carrito_acc.php"
+                                class="btn-carrito btn-vaciar"
+                                onclick="return confirm('¿Querés vaciar todo el botín?')">
+                                <i class="bi bi-trash3"></i>
+                                VACIAR
+                            </a>
+
+                            <a
+                                href="index.php?sec=finalizar_pago"
+                                class="btn-carrito btn-finalizar">
+                                FINALIZAR COMPRA
+                                <i class="bi bi-arrow-right"></i>
+                            </a>
+
+                        </div>
+
                     </div>
 
                 </form>
 
-            <?php } else { ?>
+            </div>
 
-                <h3 class="h1 text-center">¡Carrito vacio!</h3>
+        <?php } else { ?>
 
-            <?php } ?>
+            <div class="carrito-vacio">
+                <i class="bi bi-bag-x"></i>
 
-        </div>
+                <span>INVENTARIO SIN REGISTROS</span>
+
+                <h3>¡TU BOTÍN ESTÁ VACÍO!</h3>
+
+                <p>¿Qué pasó? ¿No encontraste nada que valga la pena hacer explotar?</p>
+
+                <a href="index.php?sec=catalogo_completo" class="btn-carrito btn-finalizar">
+                    EXPLORAR EL ARSENAL
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+
+        <?php } ?>
+
     </div>
 </section>

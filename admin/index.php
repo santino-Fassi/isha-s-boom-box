@@ -101,9 +101,7 @@ $seccionActual = $vista->getNombre();
     </header>
 
     <main class="container">
-        <?php
-        require_once "views/{$vista->getNombre()}.php";
-        ?>
+        <?php require_once "views/{$vista->getNombre()}.php"; ?>
     </main>
 
     <footer class="footer-hextech text-center">

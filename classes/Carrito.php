@@ -9,18 +9,23 @@ class Carrito
         $artefactData = Artefacto::get_x_id($artefactoID);
 
         if ($artefactData) {
-            $_SESSION["carrito"][$artefactoID] = [
-                "nombre" => $artefactData->getNombre(),
-                "imagen" => $artefactData->getImagen(),
-                "creador" => $artefactData->getCreador(),
-                "origen" => $artefactData->getOrigen(),
-                "peligro" => $artefactData->getNivel_peligro(),
-                "precio_base" => $artefactData->getPrecio(),
-                "cantidad" => $cantidad
-            ];
+
+            if (isset($_SESSION["carrito"][$artefactoID])) {
+                $_SESSION["carrito"][$artefactoID]["cantidad"] += $cantidad;
+            } else {
+                $_SESSION["carrito"][$artefactoID] = [
+                    "nombre" => $artefactData->getNombre(),
+                    "imagen" => $artefactData->getImagen(),
+                    "creador" => $artefactData->getCreador(),
+                    "origen" => $artefactData->getOrigen(),
+                    "peligro" => $artefactData->getNivel_peligro(),
+                    "precio_base" => $artefactData->getPrecio(),
+                    "cantidad" => $cantidad
+                ];
+            }
         }
     }
-
+   
     public static function get_carrito(): array
     {
         return $_SESSION["carrito"] ?? [];

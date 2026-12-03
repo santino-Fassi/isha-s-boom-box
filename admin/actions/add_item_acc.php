@@ -1,13 +1,16 @@
+
 <?php
+
 require_once "../../functions/autoload.php";
 
-$id = $_GET["id"] ?? false;
-$cantidad = $_GET["cantidad"] ?? 1;
+$id = $_POST["id"] ?? false;
+$cantidad = $_POST["cantidad"] ?? 1;
 
 if ($id) {
-    Carrito::add_artefact($id, $cantidad);
-    header("location: ../../index.php?sec=carrito");
-}
-else {
-    header("location: ../../index.php");
+    Carrito::add_artefact((int) $id, (int) $cantidad);
+    header("Location: ../../index.php?sec=carrito");
+    exit;
+} else {
+    header("Location: ../../index.php?sec=catalogo_completo");
+    exit;
 }
