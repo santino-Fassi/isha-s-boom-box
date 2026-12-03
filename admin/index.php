@@ -68,7 +68,7 @@ $seccionActual = $vista->getNombre();
                             <li class="nav-item">
                                 <a href="index.php?sec=panel_usuario" class="usuario-hextech">
                                     <span class="usuario-hextech-icono">
-                                        <i class="bi bi-shield-lock-fill"></i>
+                                        <span class="bi bi-shield-lock-fill fst-italic"></span>
                                     </span>
 
                                     <div class="usuario-hextech-info">
@@ -77,7 +77,7 @@ $seccionActual = $vista->getNombre();
                                             <?= $userData['nombre_completo'] ?? '' ?>
                                         </span>
                                     </div>
-                                    <i class="bi bi-chevron-right usuario-hextech-flecha"></i>
+                                    <span class="bi bi-chevron-right usuario-hextech-flecha fst-italic"></span>
                                 </a>
                             </li>
                         <?php } ?>

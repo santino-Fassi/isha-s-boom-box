@@ -87,9 +87,15 @@ if ($artefacto && $regateo) {
                 </div>
 
                 <div class="d-flex flex-wrap justify-content-center gap-3 mt-2">
-                    <a href="#" class="btn btn-artefacto btn-encargar-regateo">
-                        ENCARGAR POR <?= $resultado['precio_final_formateado'] ?> <span>→</span>
-                    </a>
+                    <form action="admin/actions/add_item_acc.php" method="post">
+                        <input type="hidden" name="id" value="<?= $id ?>">
+                        <input type="hidden" name="cantidad" value="<?= 1 ?>">
+                        <input type="hidden" name="estado" value="<?= htmlspecialchars(json_encode($resultado)) ?>">
+                        <button type="submit" class="btn btn-artefacto btn-encargar-regateo">
+                            ENCARGAR POR
+                            <?= $resultado['precio_final_formateado'] ?> <span>→</span>
+                        </button>
+                    </form>
                     <a href="index.php?sec=inspeccion&id=<?= $artefacto->getId() ?>&reiniciar=1"
                         class="btn btn-outline-light d-flex align-items-center px-4">
                         Intentar de nuevo

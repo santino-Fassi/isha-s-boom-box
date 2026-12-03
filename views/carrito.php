@@ -48,9 +48,9 @@ $artefactos = Carrito::get_carrito();
 
                                     <h3><?= $artefacto["nombre"] ?></h3>
 
-                                    <span class="carrito-item-precio">
+                                    <span class="carrito-item-precio <?= $artefacto["estado"]["estado"] == "neutral" ? "" : "text-" . $artefacto["estado"]["badge_color"] ?>">
                                         UNITARIO:
-                                        $<?= number_format($artefacto["precio_base"], 2, ",", ".") ?>
+                                        $<?= number_format($artefacto["estado"]["precio_final"], 2, ",", ".") ?>
                                     </span>
                                 </div>
 
@@ -69,14 +69,14 @@ $artefactos = Carrito::get_carrito();
                                 <div class="carrito-item-subtotal">
                                     <span>SUBTOTAL</span>
 
-                                    <strong>
+                                    <span class="fw-bold">
                                         $<?= number_format(
-                                            $artefacto["precio_base"] * $artefacto["cantidad"],
+                                            $artefacto["estado"]["precio_final"] * $artefacto["cantidad"],
                                             2,
                                             ",",
                                             "."
                                         ) ?>
-                                    </strong>
+                                    </span>
                                 </div>
 
                                 <div class="carrito-item-eliminar">
@@ -85,7 +85,7 @@ $artefactos = Carrito::get_carrito();
                                         onclick="return confirm('¿Estás seguro de eliminar este artefacto?')"
                                         title="Eliminar artefacto"
                                         aria-label="Eliminar <?= $artefacto["nombre"] ?>">
-                                        <i class="bi bi-trash3-fill"></i>
+                                        <span class="bi bi-trash3-fill fst-italic"></span>
                                     </a>
                                 </div>
 
@@ -108,14 +108,14 @@ $artefactos = Carrito::get_carrito();
                         <div class="carrito-acciones">
 
                             <button type="submit" class="btn-carrito btn-actualizar">
-                                <i class="bi bi-arrow-repeat"></i>
+                                <span class="bi bi-arrow-repeat fst-italic"></span>
                                 ACTUALIZAR
                             </button>
 
                             <a
                                 href="index.php?sec=catalogo_completo"
                                 class="btn-carrito btn-seguir">
-                                <i class="bi bi-plus-circle"></i>
+                                <span class="bi bi-plus-circle fst-italic"></span>
                                 SEGUIR COMPRANDO
                             </a>
 
@@ -123,7 +123,7 @@ $artefactos = Carrito::get_carrito();
                                 href="admin/actions/clear_carrito_acc.php"
                                 class="btn-carrito btn-vaciar"
                                 onclick="return confirm('¿Querés vaciar todo el botín?')">
-                                <i class="bi bi-trash3"></i>
+                                <span class="bi bi-trash3 fst-italic"></span>
                                 VACIAR
                             </a>
 
@@ -131,7 +131,7 @@ $artefactos = Carrito::get_carrito();
                                 href="index.php?sec=finalizar_pago"
                                 class="btn-carrito btn-finalizar">
                                 FINALIZAR COMPRA
-                                <i class="bi bi-arrow-right"></i>
+                                <span class="bi bi-arrow-right fst-italic"></span>
                             </a>
 
                         </div>
@@ -145,7 +145,7 @@ $artefactos = Carrito::get_carrito();
         <?php } else { ?>
 
             <div class="carrito-vacio">
-                <i class="bi bi-bag-x"></i>
+                <span class="bi bi-bag-x fst-italic"></span>
 
                 <span>INVENTARIO SIN REGISTROS</span>
 
@@ -155,7 +155,7 @@ $artefactos = Carrito::get_carrito();
 
                 <a href="index.php?sec=catalogo_completo" class="btn-carrito btn-finalizar">
                     EXPLORAR EL ARSENAL
-                    <i class="bi bi-arrow-right"></i>
+                    <span class="bi bi-arrow-right fst-italic"></span>
                 </a>
             </div>
 

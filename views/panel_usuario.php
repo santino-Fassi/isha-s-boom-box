@@ -77,7 +77,7 @@ $compras = Compra::compras_x_idUsuario($idUsuario);
 
                         <div class="usuario-icono">
                             <span>
-                                <i class="bi bi-person-fill"></i>
+                                <span class="bi bi-person-fill fst-italic"></span>
                             </span>
                         </div>
 
@@ -90,7 +90,7 @@ $compras = Compra::compras_x_idUsuario($idUsuario);
                             <h4><?= $nombreUsuario ?></h4>
 
                             <span class="usuario-verificado">
-                                <i class="bi bi-patch-check-fill"></i>
+                                <span class="bi bi-patch-check-fill fst-italic"></span>
                                 IDENTIDAD REGISTRADA
                             </span>
 
@@ -164,7 +164,7 @@ $compras = Compra::compras_x_idUsuario($idUsuario);
                             </span>
 
                             <p>
-                                <i class="bi bi-shield-check"></i>
+                                <span class="bi bi-shield-check fst-italic"></span>
                                 REGISTRO ENCONTRADO. TODO EN ORDEN.
                             </p>
                         </div>
