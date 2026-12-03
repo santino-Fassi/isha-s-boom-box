@@ -3445,6 +3445,10 @@ No media query for `xs` since this is the default in Bootstrap */
         padding-top: 0;
     }
 
+    .navbar-jinx .navbar-nav .nav-link {
+        font-size: small;
+    }
+
     .grafiti-pow {
         width: 350px;
         right: -45px;
