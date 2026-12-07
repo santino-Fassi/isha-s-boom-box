@@ -3158,6 +3158,182 @@ body.mercado-jinx {
     font-family: 'Bebas Neue', sans-serif;
 }
 
+/* =====================================
+   MODAL DE CONFIRMACIÓN - JINX
+===================================== */
+
+.mi-modal.consulta {
+
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(90%, 460px);
+    max-width: 460px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 0;
+    border: 2px solid #EC399B;
+    border-left: 8px solid #EC399B;
+    border-radius: 5px;
+    background: linear-gradient(145deg, #2C2430, #17191D 75%);
+    color: #E7E9ED;
+    box-shadow:
+        8px 8px 0 rgba(236, 57, 155, 0.2),
+        0 0 25px rgba(236, 57, 155, 0.25);
+    animation: modalJinx 0.25s ease-out;
+}
+
+/* Fondo oscuro detrás del modal */
+
+.mi-modal.consulta::backdrop {
+    background: rgba(8, 9, 13, 0.82);
+    backdrop-filter: blur(4px);
+}
+
+/* Contenido */
+
+.mi-modal.consulta > div {
+    padding: 30px;
+}
+
+/* Título */
+
+.mi-modal.consulta h2 {
+    margin: 0 0 15px;
+    color: #EC399B;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.mi-modal.consulta h2::before {
+    content: "⚠ // ";
+    color: #FFF16A;
+}
+
+.mi-modal.consulta p {
+    margin: 0 0 28px;
+    color: #E7E9ED;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.mi-modal.consulta footer {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.mi-modal.consulta footer button {
+    padding: 10px 22px;
+    border-radius: 3px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.mi-modal.consulta .btn-cancelar {
+    color: #A9E8F5;
+    background: #20242A;
+    border: 1px solid #00C5F2;
+}
+
+.mi-modal.consulta .btn-cancelar:hover {
+    color: #17191D;
+    background: #00C5F2;
+    box-shadow: 0 0 12px rgba(0, 197, 242, 0.4);
+}
+
+.mi-modal.consulta .btn-confirmar {
+    color: #17191D;
+    background: #EC399B;
+    border: 1px solid #EC399B;
+}
+
+.mi-modal.consulta .btn-confirmar:hover {
+    color: #FFFFFF;
+    background: #C82B80;
+    box-shadow: 0 0 15px rgba(236, 57, 155, 0.5);
+}
+
+@keyframes modalJinx {
+    from {
+        opacity: 0;
+        transform: scale(0.92) translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+
+/* HISTORIAL DE COMPRAS */
+
+.panel-usuario-jinx .col-12 > h3 {
+    color: #EC399B;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 2px;
+}
+
+.panel-usuario-jinx .table {
+    margin-top: 25px;
+    background: #20242A;
+    color: #E7E9ED;
+    border: 1px solid #3A3540;
+    border-left: 4px solid #EC399B;
+    font-family: 'Rajdhani', sans-serif;
+    vertical-align: middle;
+}
+
+.panel-usuario-jinx .table thead th {
+    padding: 16px 20px;
+    color: #EC399B;
+    background: #2C2430;
+    border-bottom: 2px solid #EC399B;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.15rem;
+    letter-spacing: 1.5px;
+}
+
+.panel-usuario-jinx .table tbody td {
+    padding: 18px 20px;
+    color: #E7E9ED;
+    background: #20242A;
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+
+.panel-usuario-jinx .table tbody td:first-child p {
+    color: #A9E8F5;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.panel-usuario-jinx .table tbody td:last-child p {
+    margin: 0;
+    color: #D5D8DE;
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+.panel-usuario-jinx .table tbody tr:hover td {
+    background: #2C2430;
+}
+
+.panel-usuario-jinx .table tbody tr:last-child td {
+    border-bottom: none;
+}
+
 /* X-Small devices (portrait phones, less than 576px)
 No media query for `xs` since this is the default in Bootstrap */
 
