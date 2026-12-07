@@ -909,6 +909,70 @@ body.modo-admin {
     }
 }
 
+/* =========================================
+   HISTORIAL DE COMPRAS - HEXTECH
+========================================= */
+
+.perfil-hextech .col-12 > h3 {
+    margin-bottom: 25px !important;
+    color: var(--hex-dorado);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 2px;
+}
+
+.perfil-hextech .table {
+    width: 100%;
+    margin-top: 25px;
+    margin-bottom: 0;
+    color: var(--hex-texto);
+    background: var(--hex-superficie);
+    border: 1px solid rgba(215, 180, 91, .35);
+    border-left: 4px solid var(--hex-dorado);
+    font-family: 'Rajdhani', sans-serif;
+    vertical-align: middle;
+}
+
+.perfil-hextech .table thead th {
+    padding: 16px 20px;
+    color: var(--hex-dorado-claro);
+    background: #122337;
+    border-bottom: 2px solid var(--hex-dorado);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.15rem;
+    letter-spacing: 1.5px;
+}
+
+.perfil-hextech .table tbody td {
+    padding: 18px 20px;
+    color: var(--hex-texto);
+    background: var(--hex-superficie);
+    border-bottom: 1px solid rgba(165, 226, 246, .12);
+}
+
+.perfil-hextech .table tbody td:first-child p {
+    margin: 0;
+    color: var(--hex-azul-claro);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.perfil-hextech .table tbody td:last-child p {
+    margin: 0;
+    color: var(--hex-texto);
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.perfil-hextech .table tbody tr:hover td {
+    background: var(--hex-superficie-hover);
+}
+
+.perfil-hextech .table tbody tr:last-child td {
+    border-bottom: none;
+}
+
 /* X-Small devices (portrait phones, less than 576px)
 No media query for `xs` since this is the default in Bootstrap */
 
@@ -938,6 +1002,19 @@ No media query for `xs` since this is the default in Bootstrap */
 
     .hextech-codigo {
         text-align: right;
+    }
+
+    .perfil-hextech .col-12 > h3 {
+        font-size: 1.8rem;
+    }
+
+    .perfil-hextech .table thead th,
+    .perfil-hextech .table tbody td {
+        padding: 12px;
+    }
+
+    .perfil-hextech .table tbody td p {
+        font-size: .95rem;
     }
 }
 
