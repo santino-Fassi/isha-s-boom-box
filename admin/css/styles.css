@@ -793,6 +793,122 @@ body.modo-admin {
     color: #FF8A98;
 }
 
+
+/* =========================================
+   MODAL DE CONFIRMACIÓN - HEXTECH
+========================================= */
+
+.modo-admin .mi-modal.consulta {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+
+    width: min(90%, 460px);
+    max-width: 460px;
+    padding: 0;
+
+    color: var(--hex-texto);
+    background: linear-gradient(145deg, #192E42, #101D2B 80%);
+
+    border: 1px solid var(--hex-dorado);
+    border-left: 6px solid var(--hex-dorado);
+    border-radius: 5px;
+
+    box-shadow:
+        0 0 15px rgba(215, 180, 91, .2),
+        0 0 35px rgba(66, 185, 232, .12),
+        0 15px 40px rgba(0, 0, 0, .5);
+
+    animation: modalHextech .25s ease-out;
+}
+
+.modo-admin .mi-modal.consulta::backdrop {
+    background: rgba(5, 12, 20, .85);
+    backdrop-filter: blur(4px);
+}
+
+.modo-admin .mi-modal.consulta > div {
+    padding: 30px;
+}
+
+.modo-admin .mi-modal.consulta h2 {
+    margin: 0 0 15px;
+    color: var(--hex-dorado-claro);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.modo-admin .mi-modal.consulta h2::before {
+    content: "⚠ // ";
+    color: var(--hex-azul);
+}
+
+.modo-admin .mi-modal.consulta p {
+    margin: 0 0 28px;
+    color: var(--hex-texto);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.modo-admin .mi-modal.consulta footer {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.modo-admin .mi-modal.consulta footer button {
+    padding: 10px 22px;
+    border-radius: 3px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.modo-admin .mi-modal.consulta .btn-cancelar {
+    color: var(--hex-azul-claro);
+    background: #101D2B;
+    border: 1px solid var(--hex-azul);
+}
+
+.modo-admin .mi-modal.consulta .btn-cancelar:hover {
+    color: #101D2B;
+    background: var(--hex-azul);
+    box-shadow: 0 0 12px rgba(66, 185, 232, .4);
+}
+
+.modo-admin .mi-modal.consulta .btn-confirmar {
+    color: #101D2B;
+    background: var(--hex-dorado);
+    border: 1px solid var(--hex-dorado);
+}
+
+.modo-admin .mi-modal.consulta .btn-confirmar:hover {
+    color: #101D2B;
+    background: var(--hex-dorado-claro);
+    box-shadow: 0 0 15px rgba(215, 180, 91, .4);
+}
+
+@keyframes modalHextech {
+    from {
+        opacity: 0;
+        transform: scale(.92) translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
 /* X-Small devices (portrait phones, less than 576px)
 No media query for `xs` since this is the default in Bootstrap */
 
