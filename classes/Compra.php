@@ -2,6 +2,12 @@
 
 class Compra
 {
+    /**
+     * Devuelve el historial de compras de un usuario con el detalle agrupado de artefactos adquiridos.
+     *
+     * @param int $idUsuario Identificador único del usuario comprador.
+     * @return array Lista asociativa con id, fecha y detalle resumido de cada compra.
+     */
     public static function compras_x_idUsuario(int $idUsuario): array
     {
         $conexion = Conexion::getConexion();

@@ -2,7 +2,14 @@
 
 class Checkout
 {
-    public static function insert_checkout_data(array $datosCompra, array $detallesData)
+    /**
+     * Registra una compra confirmada y su detalle de artefactos en la base de datos.
+     *
+     * @param array $datosCompra Datos de cabecera de la compra (id_usuario, fecha e importe).
+     * @param array $detallesData Array asociativo con formato [id_artefacto => cantidad].
+     * @return void
+     */
+    public static function insert_checkout_data(array $datosCompra, array $detallesData): void
     {
         $conexion = Conexion::getConexion();
         $query = "INSERT INTO compras VALUES (NULL, :id_usuario, :fecha, :importe);";
